@@ -23,6 +23,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.samples.petclinic.owner.PetType;
 import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import jakarta.validation.ConstraintViolation;
@@ -59,6 +60,19 @@ class ValidatorTests {
 		ConstraintViolation<Person> violation = getOnlyViolation(constraintViolations);
 		assertThat(violation.getPropertyPath()).hasToString("firstName");
 		assertThat(violation.getMessage()).isEqualTo("must not be blank");
+	}
+
+	@Test
+	void namedEntityToStringReturnsNameWhenSet() {
+		PetType petType = new PetType();
+		petType.setName("Dog");
+		assertThat(petType.toString()).isEqualTo("Dog");
+	}
+
+	@Test
+	void namedEntityToStringReturnsNullPlaceholderWhenNameIsNull() {
+		PetType petType = new PetType();
+		assertThat(petType.toString()).isEqualTo("<null>");
 	}
 
 	@Test
