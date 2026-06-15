@@ -15,6 +15,8 @@
  */
 package org.springframework.samples.petclinic.vet;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.util.SerializationUtils;
 
@@ -24,6 +26,20 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Dave Syer
  */
 class VetTests {
+
+	@Test
+	void getSpecialtiesReturnsSortedList() {
+		Vet vet = new Vet();
+		Specialty radiology = new Specialty();
+		radiology.setName("radiology");
+		Specialty dentistry = new Specialty();
+		dentistry.setName("dentistry");
+		vet.addSpecialty(radiology);
+		vet.addSpecialty(dentistry);
+
+		List<Specialty> sorted = vet.getSpecialties();
+		assertThat(sorted).extracting(Specialty::getName).containsExactly("dentistry", "radiology");
+	}
 
 	@Test
 	void serialization() {
